@@ -1,11 +1,5 @@
 const socket = io( location.origin );
 
-const method = {
-  play:{
-    "url":"string"
-  }
-}
-
 socket.on("register", (data)=>{
   if( data.result ){
     showPanel( true );
@@ -23,6 +17,7 @@ window.onload = function(){
   showPanel( false );
   document.querySelector("#login").onclick = login;
   for(let el of document.querySelectorAll("form")){
+    console.log( el );
     el.onsubmit = (form, a) => {
       let formName = form.target.getAttribute("name");
       controlMethod( formName, form.target );
@@ -36,6 +31,7 @@ function controlMethod( target, form ){
   json.method = target;
   for(let el in method[target]){
     console.log( el );
+    if(el=="method")continue;
     json[el] = ( form.elements.namedItem(el).value );
   }
   console.log( json );

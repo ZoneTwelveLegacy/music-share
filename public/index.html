@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+  <div id="app" class="container">
+    <div id="register">
+      <h1>Register</h1>
+      <!-- because im lazy, so i not using form -->
+      <input name="key" placeholder="key">
+      <input id="login" type="button" value="Login">
+    </div>
+    
+    <div id="control">
+      <h1>Control Panel</h1>
+      <form name="play">
+        <input name="url" placeholder="YouTube Link">
+        <input type="submit">
+      </form>
+    </div>
+  </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/3.1.1/socket.io.js"></script>
+<script src="/src/js/control.js"></script>
+</html>

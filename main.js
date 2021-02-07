@@ -31,6 +31,7 @@ server.listen( PORT, HOST, ()=>{
       await page.goto(`http://${HOST}:${PORT}/player.html`);
       
       await page.click('iframe');
+      await page.click('iframe');
     } )();
   }
 } );

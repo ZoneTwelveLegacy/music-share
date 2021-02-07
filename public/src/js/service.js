@@ -1,29 +1,21 @@
 const socket = io( location.origin );
 
-var list = [];
-var current = null;
-
 socket.on("control", (data)=>{
   let met = method[data.method];
-  data.list = list;
+  //data.list = list;
   if( (typeof met.method) == "function" ){
     met.method( frame, data );
     console.log( data );
   }
-  list = data.list;
-  apply( list );
+  frame.playing();
+  //list = data.list;
+  //apply( list );
 });
 
-function apply( list ){
-  if( current!=list[0] ){
-    frame.player.cueVideoById( list[0] );
-    frame.player.playVideo();
-    current = list[0];
-  }
-}
 
 function beNewSlave( key ){
   key = key || (`000000${(~~(Math.random() * 0xffffff)).toString(16)}`).substr(-6);
+  document.querySelector("h1").innerText = key;
   console.log("join", key);
   socket.emit("register", {
     ua: navigator.userAgent,
@@ -63,12 +55,20 @@ youtubeWindow.prototype.ready = function(event, player){
 youtubeWindow.prototype.change = function(event){
   console.log( event );
   if( event.data==0 ){
-    list.spilice(0, 1);
-    console.log( "next" );
-    apply( list );
+    console.log(this.list);
+    this.list.splice(0, 1);
+    this.playing( );
   }
 }
 
 youtubeWindow.prototype.stop = function(event){
 
+}
+
+youtubeWindow.prototype.playing = function(){
+  if( this.current!=this.list[0] ){
+    this.player.cueVideoById( this.list[0] );
+    this.player.playVideo();
+    this.current = this.list[0];
+  }
 }

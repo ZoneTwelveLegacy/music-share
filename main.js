@@ -68,12 +68,16 @@ sServer.on( "connection", ( client )=>{
   
   client.on("control", (data)=>{
     if( (typeof data) != "object" )return;
-
+    console.log( users );
+    if( !users[ client.key ] )
+      return client.emit("control", { error:"group not found" });
     //let { method, value } = data;
     let slaves = users[ client.key ]["slave"];
-    for(let id in slaves){
-      let slave = slaves[id];
-      slave.emit("control", data);
+    if(slaves!=undefined){
+      for(let id in slaves){
+        let slave = slaves[id];
+        slave.emit("control", data);
+      }
     }
   })
 

@@ -1,5 +1,8 @@
 const socket = io( location.origin );
 
+var frame;
+var serviceReady = false;
+
 socket.on("control", (data)=>{
   let met = method[data.method];
   //data.list = list;
@@ -24,8 +27,13 @@ function beNewSlave( key ){
   });
 }
 
-var frame;
+window.onload = function(){
+  if(serviceReady==false)
+    onYouTubePlayerAPIReady();
+}
+
 function onYouTubePlayerAPIReady() {
+  serviceReady = true;
   frame = new youtubeWindow();
   beNewSlave();
 }

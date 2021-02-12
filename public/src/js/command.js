@@ -1,22 +1,40 @@
 const method = {
   play:{
-    "url":"string",
-    "type":/\d+/,
+    "link":"string",
+    "type":/\S+/,
+    event:"onsubmit",
     method:(frame, data)=>{
-      //frame.player.cueVideoById(data.url);
-      //frame.player.playVideo();
+      let url = data.v;
       switch(data.type){
         case "now":
-          frame.list[0] = data.url;
+          frame.list[0] = url;
         break;
         case "next":
-          frame.list.splice(1, 0, data.url);
+          frame.list.splice(1, 0, url);
         break;
         case "last":
-          frame.list.push( data.url );
+          frame.list.push( url );
+        break;
+        case "stop":
+          frame.player.stopVideo();
+        break;
+        case "pause":
+          frame.player.pauseVideo();
+        break;
+        case "play":
+          frame.player.playVideo();
         break;
       }
-      //data.list = [1, 2, 3];
+      frame.playing();
+
     },
+  },
+  volume:{
+    "value":"int",
+    event:"onchange",
+    method:( frame, data ) => {
+      let { value } = data;
+      frame.player.setVolume( value );
+    }
   }
 };

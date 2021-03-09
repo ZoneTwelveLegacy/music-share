@@ -84,7 +84,7 @@ youtubeWindow.prototype.ready = function(event, player){ //
 }
 
 youtubeWindow.prototype.change = function(event, player){
-  console.log( event );
+  //console.log( event );
   if( event.data==0 ){
     console.log(this.list);
     this.list.splice(0, 1);

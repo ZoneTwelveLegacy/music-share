@@ -1,0 +1,24 @@
+{
+  "name": "music-share",
+  "version": "1.0.0",
+  "description": "multi-to-milti play/control music",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZoneTwelve/music-share.git"
+  },
+  "keywords": [
+    "music",
+    "share",
+    "youtube"
+  ],
+  "author": "ZoneTwelve",
+  "license": "MPL-2.0",
+  "bugs": {
+    "url": "https://github.com/ZoneTwelve/music-share/issues"
+  },
+  "homepage": "https://github.com/ZoneTwelve/music-share#readme"
+}

@@ -68,12 +68,14 @@ function youtubeWindow(){
     }
   });
   this.list = [];
+  this.ltp  = [];
+  this.ltpCount = 0;
   this.current = null;
 }
 
 youtubeWindow.prototype.ready = function(event, player){ //
   player.stopVideo();
-  player.setVolume(40)
+  player.setVolume(20)
   // player.target.setVolume(0);
   // player.playVideo();
   // console.log( player )
@@ -98,9 +100,17 @@ youtubeWindow.prototype.stop = function(event){
 }
 
 youtubeWindow.prototype.playing = function(){
-  if( this.current!=this.list[0] ){
-    this.player.cueVideoById( this.list[0] );
+  let video = null;
+  if( this.list.length==0 ){
+    this.ltpCount = (this.ltpCount + 3) % this.ltp.length;
+    video = this.ltp[ this.ltpCount ];
+  }else if( this.current!=this.list[0] ){
+    video = this.list[0];
+  }
+
+  if(video!=null && video!=undefined){
+    this.player.cueVideoById( video );
     this.player.playVideo();
-    this.current = this.list[0];
+    this.current = video;
   }
 }

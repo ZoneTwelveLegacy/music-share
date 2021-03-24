@@ -17,6 +17,8 @@ const method = {
         break;
         case "stop":
           frame.player.stopVideo();
+        case "ltp":
+          frame.ltp.push( url );
         break;
         case "pause":
           frame.player.pauseVideo();
@@ -31,6 +33,7 @@ const method = {
   },
   volume:{
     "value":"int",
+    target:'[name="value"]',
     event:"onchange",
     method:( frame, data ) => {
       let { value } = data;

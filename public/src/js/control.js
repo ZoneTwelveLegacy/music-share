@@ -21,14 +21,26 @@ window.onload = function(){
   
   for(let el of document.querySelectorAll("form")){
     // console.log( el );
-    console.log( el.name )
-    if(method[el.name]){
+    let met = method[el.name];
+    console.log( el.name );
+    if(met){
       // el.addEventListener( method[ el.name ]['event'], (form) => {
       //     let formName = form.target.getAttribute("name");
       //     controlMethod( formName, form.target );
       //     return false;
       //   }
       // );
+      // if( el.target )
+      // console.log( "el",  );
+      // if(met['target']){
+      //   console.log(  );
+      // }
+      if( met.target ){
+        let ctrEl = el.querySelector( met.target );
+        ctrEl.addEventListener( met.event, ()=>{
+          
+        } )
+      }
       el.onsubmit = (form) => {
         let formName = form.target.getAttribute("name");
         controlMethod( formName, form.target );
